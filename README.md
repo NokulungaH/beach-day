@@ -1,46 +1,38 @@
-# Prospect demo site starter
+# Beach Day
 
-A plain HTML/CSS/JS template for building concept websites for potential clients
-and hosting them on GitHub Pages. There's no build step, so it works as-is.
+**Is it a beach day?** A 7-day swim and surf planner for Durban and the KZN coast.
 
-## Structure
+Live: https://nokulungah.github.io/beach-day/
 
-```
-index.html        One-page site: hero, services, about, gallery, reviews, visit, contact
-css/styles.css    All styling. Re-theme via the variables at the top
-js/main.js        Mobile menu and scroll-reveal
-assets/           Favicon; put images in assets/img/
-CLAUDE.md         Instructions Claude Code reads at the start of every session
-robots.txt        Blocks search engines while it's a demo
-.nojekyll         Tells GitHub Pages to serve files untouched
-```
+Pick a beach and whether you're swimming or surfing. Beach Day pulls live wave, wind,
+rain, UV and temperature forecasts and turns each day into a score out of 100, with
+the best 3-hour window, an hourly chart and a ranking of every beach for the week.
 
-## New prospect in 5 steps
+## Highlights
 
-1. **Make the template a GitHub template repo (one time):** push this folder to a repo
-   called e.g. `site-starter`, then go to Settings → check **Template repository**.
-2. **Create the prospect's repo:** on the template's page, click **Use this template →
-   Create a new repository** (name it e.g. `joes-bakery-demo`, Public). Clone it to your computer.
-3. **Fill in `CLAUDE.md`:** the "Project facts" section at the top.
-4. **Build with Claude:** open the folder in the Claude desktop app's **Code** tab and ask,
-   e.g. *"Read CLAUDE.md, then turn this template into a site for this business. Pick a
-   palette and fonts that suit them."* Then iterate. Finish with *"commit and push"*.
-5. **Publish:** in the repo on GitHub go to Settings → Pages → Source: *Deploy from a
-   branch*, Branch: `main` / `(root)` → Save. After a minute it's live at
-   `https://YOUR-USERNAME.github.io/joes-bakery-demo/`.
+- **Two requests, six beaches:** multi-location calls to the Open-Meteo forecast and
+  marine APIs.
+- **Transparent scoring:** each reading is marked against an ideal range and weighted
+  differently for swimmers and surfers (see `scoreParts()` in `js/app.js`).
+- **Resilient:** 30-minute cache, last-good forecast shown when offline, request
+  timeouts, retry button, and scores that still work when a reading is missing.
+- **Hand-built SVG chart**, no charting library.
+- **Shareable state:** beach, activity and day are kept in the URL.
+- **Nearest beach** from the browser's location.
+- **Accessible:** keyboard support (arrow keys on the day strip), screen-reader
+  labels, reduced-motion support.
 
-## Preview locally
+## Tech
 
-Open `index.html` in a browser, or run a tiny server from the folder:
+Plain HTML, CSS and JavaScript. No framework, no build step.
 
-```
-python3 -m http.server 8000
-```
+## Run locally
 
-then visit http://localhost:8000.
+Open `index.html` in a browser, or serve the folder with any static server.
 
-## When a client signs
+## Credits
 
-Follow the **Going live** checklist at the bottom of `CLAUDE.md` (remove the demo
-banner and `noindex`, swap placeholders for real content, and connect a domain or move
-to Netlify / Vercel / Cloudflare Pages).
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
+Not a safety service: always swim at lifeguarded beaches.
+
+Built by Nokulunga Hlongwa, Durban.

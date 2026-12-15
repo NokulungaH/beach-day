@@ -32,7 +32,7 @@ if (toggle && nav) {
   });
 }
 
-// Reveal-on-scroll
+// Reveal-on-scroll (unused on this page; harmless)
 const revealEls = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries) => {

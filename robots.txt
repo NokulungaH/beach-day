@@ -1,0 +1,3 @@
+# DEMO SITE: block all crawling. Replace when the site goes live.
+User-agent: *
+Disallow: /

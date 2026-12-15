@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Name | Tagline</title>
+  <meta name="description" content="One-sentence description of the business and where it serves.">
+
+  <!-- DEMO ONLY: keeps the concept site out of search engines. Remove when going live. -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <meta property="og:title" content="Business Name">
+  <meta property="og:description" content="One-sentence description of the business.">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- DEMO ONLY: remove when the client signs -->
+  <div class="demo-banner" role="note">
+    Concept preview designed for Business Name. Not the official site.
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Business Name home">Business&nbsp;Name</a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#gallery">Work</a></li>
+          <li><a href="#visit">Visit</a></li>
+          <li><a class="btn btn-small" href="#contact">Get in touch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">City, Region</p>
+          <h1>A clear promise about what this business does best.</h1>
+          <p class="lead">One or two sentences that say who it's for and why they should choose it.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Primary action</a>
+            <a class="btn btn-ghost" href="#services">See services</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <div class="placeholder-img" role="img" aria-label="Hero image placeholder">Hero image</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What we do</p>
+          <h2>Services</h2>
+        </div>
+        <ul class="card-grid">
+          <li class="card reveal">
+            <h3>Service one</h3>
+            <p>Short, benefit-led description of this service.</p>
+          </li>
+          <li class="card reveal">
+            <h3>Service two</h3>
+            <p>Short, benefit-led description of this service.</p>
+          </li>
+          <li class="card reveal">
+            <h3>Service three</h3>
+            <p>Short, benefit-led description of this service.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section section-alt" id="about">
+      <div class="container split">
+        <div class="placeholder-img reveal" role="img" aria-label="About image placeholder">About image</div>
+        <div class="reveal">
+          <p class="eyebrow">Our story</p>
+          <h2>About Business Name</h2>
+          <p>Use real, public information about the business: how it started, what makes it different, who runs it. Don't invent details.</p>
+          <p>A second short paragraph on values, approach or community.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Recent work</p>
+          <h2>Gallery</h2>
+        </div>
+        <div class="gallery">
+          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
+          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
+          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
+          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEWS: real, public reviews only -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Kind words</p>
+          <h2>What customers say</h2>
+        </div>
+        <div class="card-grid">
+          <blockquote class="card quote reveal">
+            <p>[Real customer review goes here, with permission or from a public source]</p>
+            <footer>[Name, source]</footer>
+          </blockquote>
+          <blockquote class="card quote reveal">
+            <p>[Real customer review goes here, with permission or from a public source]</p>
+            <footer>[Name, source]</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISIT -->
+    <section class="section" id="visit">
+      <div class="container split">
+        <div class="reveal">
+          <p class="eyebrow">Find us</p>
+          <h2>Visit</h2>
+          <address>
+            123 Street Name<br>
+            City, Postcode
+          </address>
+          <table class="hours">
+            <caption class="visually-hidden">Opening hours</caption>
+            <tbody>
+              <tr><th scope="row">Mon–Fri</th><td>9:00 – 17:00</td></tr>
+              <tr><th scope="row">Saturday</th><td>10:00 – 14:00</td></tr>
+              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="placeholder-img map reveal" role="img" aria-label="Map placeholder">Map</div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section cta" id="contact">
+      <div class="container cta-inner reveal">
+        <h2>Ready to get started?</h2>
+        <p>Call or email and we'll get back to you within one working day.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="tel:+10000000000">Call 000 000 0000</a>
+          <a class="btn btn-ghost-light" href="mailto:hello@example.com">hello@example.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Business Name</p>
+      <p class="muted">Concept site by Your Name</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

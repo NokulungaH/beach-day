@@ -16,8 +16,8 @@ forecasts. Hosted on GitHub Pages. Read this file fully before making changes.
 - **Brand colors:** sand `#f7f1e6`, ocean `#10283a`, teal `#0b6e7f`, coral `#e4572e`
 - **Fonts:** Bricolage Grotesque (headings), DM Sans (body)
 - **Tone:** relaxed, local, a little playful; plain language
-- **Links:** portfolio https://nokulungah.github.io/qa-engineer-portfolio/,
-  LinkedIn linkedin.com/in/nokulungahlongwa-5b3423b2
+- **Links:** this repo and LinkedIn linkedin.com/in/nokulungahlongwa-5b3423b2 only.
+  Do not link other projects (TaskFlow, the portfolio) from this site.
 - **Don't** mention AI tooling in the site copy.
 
 ## Tech rules

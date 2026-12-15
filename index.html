@@ -1,37 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Business Name | Tagline</title>
-  <meta name="description" content="One-sentence description of the business and where it serves.">
+  <title>Beach Day | Durban &amp; KZN beach and surf planner</title>
+  <meta name="description" content="Is it a beach day? A 7-day swim and surf score for Durban and KZN beaches, built from live wave, wind, rain and temperature forecasts.">
 
-  <!-- DEMO ONLY: keeps the concept site out of search engines. Remove when going live. -->
+  <!-- Kept out of search engines for now. Remove when the owner wants it public. -->
   <meta name="robots" content="noindex, nofollow">
 
-  <meta property="og:title" content="Business Name">
-  <meta property="og:description" content="One-sentence description of the business.">
+  <meta property="og:title" content="Beach Day: is it a beach day in Durban?">
+  <meta property="og:description" content="A 7-day swim and surf score for Durban and KZN beaches, from live forecasts.">
   <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b6e7f">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- DEMO ONLY: remove when the client signs -->
-  <div class="demo-banner" role="note">
-    Concept preview designed for Business Name. Not the official site.
-  </div>
-
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="Business Name home">Business&nbsp;Name</a>
+      <a class="logo" href="#top" aria-label="Beach Day home">
+        <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="13" r="7"/><path d="M2 25c3.5 0 3.5-3 7-3s3.5 3 7 3 3.5-3 7-3 3.5 3 7 3"/></svg>
+        Beach&nbsp;Day
+      </a>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
         <span class="nav-toggle-bar" aria-hidden="true"></span>
@@ -40,151 +39,163 @@
 
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="#services">Services</a></li>
+          <li><a href="#forecast">Forecast</a></li>
+          <li><a href="#ranking">Best beach</a></li>
+          <li><a href="#how">How it works</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#gallery">Work</a></li>
-          <li><a href="#visit">Visit</a></li>
-          <li><a class="btn btn-small" href="#contact">Get in touch</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- HERO -->
+    <!-- HERO + CONTROLS -->
     <section class="hero" id="top">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">City, Region</p>
-          <h1>A clear promise about what this business does best.</h1>
-          <p class="lead">One or two sentences that say who it's for and why they should choose it.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#contact">Primary action</a>
-            <a class="btn btn-ghost" href="#services">See services</a>
+      <div class="container">
+        <p class="eyebrow">Durban &amp; the KZN coast</p>
+        <h1>Is it a beach day?</h1>
+        <p class="lead">Live waves, wind, rain and sun for the next 7 days, boiled down to one score. Pick a beach and whether you're swimming or surfing.</p>
+
+        <form class="controls" id="controls" aria-label="Forecast settings">
+          <fieldset class="chip-group">
+            <legend>Beach</legend>
+            <div class="chips" id="beach-chips"><!-- filled by js --></div>
+          </fieldset>
+
+          <div class="controls-row">
+            <fieldset class="segmented">
+              <legend class="visually-hidden">Activity</legend>
+              <label><input type="radio" name="mode" value="swim" checked> <span>Swim</span></label>
+              <label><input type="radio" name="mode" value="surf"> <span>Surf</span></label>
+            </fieldset>
+            <button type="button" class="btn btn-ghost btn-small" id="locate-btn">Nearest beach</button>
+            <button type="button" class="btn btn-ghost btn-small" id="share-btn">Share</button>
           </div>
-        </div>
-        <div class="hero-media">
-          <div class="placeholder-img" role="img" aria-label="Hero image placeholder">Hero image</div>
-        </div>
+        </form>
+      </div>
+      <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40c120 0 120-30 240-30s120 30 240 30 120-30 240-30 120 30 240 30 120-30 240-30 120 30 240 30v40H0z"/></svg>
+    </section>
+
+    <div class="container"><p class="status" id="status" role="status" aria-live="polite"></p></div>
+
+    <!-- SELECTED DAY -->
+    <section class="section section-tight" id="forecast" aria-labelledby="day-heading">
+      <div class="container">
+        <article class="day-card" id="day-card" aria-busy="true">
+          <div class="day-score">
+            <div class="ring" id="score-ring" style="--score:0">
+              <span class="ring-value" id="score-value">–</span>
+              <span class="ring-max">/100</span>
+            </div>
+            <div>
+              <p class="eyebrow" id="day-label">Loading forecast…</p>
+              <h2 id="day-heading">Checking the ocean</h2>
+              <p class="verdict-note" id="day-note"></p>
+              <p class="best-time" id="best-time"></p>
+            </div>
+          </div>
+
+          <dl class="stats" id="stats">
+            <div><dt>Air</dt><dd data-stat="air">–</dd></div>
+            <div><dt>Sea</dt><dd data-stat="sea">–</dd></div>
+            <div><dt>Waves</dt><dd data-stat="waves">–</dd></div>
+            <div><dt>Wind</dt><dd data-stat="wind">–</dd></div>
+            <div><dt>Rain chance</dt><dd data-stat="rain">–</dd></div>
+            <div><dt>UV index</dt><dd data-stat="uv">–</dd></div>
+          </dl>
+
+          <div class="chart-wrap">
+            <h3 class="chart-title">Hour by hour</h3>
+            <p class="legend" aria-hidden="true"><span class="key key-temp"></span>Air °C <span class="key key-rain"></span>Rain chance <span class="key key-best"></span>Best window</p>
+            <div id="chart" class="chart"></div>
+          </div>
+        </article>
+
+        <h2 class="visually-hidden">Next 7 days</h2>
+        <div class="week" id="week" role="group" aria-label="Choose a day"><!-- filled by js --></div>
       </div>
     </section>
 
-    <!-- SERVICES -->
-    <section class="section" id="services">
+    <!-- RANKING -->
+    <section class="section section-alt" id="ranking">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">What we do</p>
-          <h2>Services</h2>
+          <p class="eyebrow">This week</p>
+          <h2>Where to go</h2>
+          <p class="muted">Every beach, ranked by its best day in the next 7 days for <strong id="rank-mode">swimming</strong>.</p>
         </div>
-        <ul class="card-grid">
-          <li class="card reveal">
-            <h3>Service one</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-          <li class="card reveal">
-            <h3>Service two</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-          <li class="card reveal">
-            <h3>Service three</h3>
-            <p>Short, benefit-led description of this service.</p>
-          </li>
-        </ul>
+        <ol class="ranking" id="ranking-list"><!-- filled by js --></ol>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Under the hood</p>
+          <h2>How the score works</h2>
+          <p>Each day gets a score out of 100. Every reading is marked from 0 to 100 against an ideal range, then weighted. Swimmers want small waves and calm wind. Surfers want a decent swell with a long period, and they don't mind wind blowing off the land.</p>
+          <p>If a reading is missing, the score is worked out from the rest, so one gap doesn't sink the whole day.</p>
+          <p class="safety"><strong>Not a safety service.</strong> Always swim at a lifeguarded beach, between the flags, and follow the lifeguards' advice. Forecasts can be wrong.</p>
+        </div>
+        <div>
+          <div class="table-scroll">
+            <table class="weights">
+              <caption>What counts, and how much</caption>
+              <thead>
+                <tr><th scope="col">Reading</th><th scope="col">Swimming</th><th scope="col">Surfing</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Waves</th><td>Under 1&nbsp;m <span class="w">25%</span></td><td>1–2.2&nbsp;m <span class="w">35%</span></td></tr>
+                <tr><th scope="row">Wave period</th><td>Not counted</td><td>10&nbsp;s or longer <span class="w">15%</span></td></tr>
+                <tr><th scope="row">Wind</th><td>Under 12&nbsp;km/h <span class="w">25%</span></td><td>Light, or offshore <span class="w">30%</span></td></tr>
+                <tr><th scope="row">Rain chance</th><td>Lower is better <span class="w">30%</span></td><td>Lower is better <span class="w">10%</span></td></tr>
+                <tr><th scope="row">Air temp</th><td>24–31&nbsp;°C <span class="w">20%</span></td><td>20–32&nbsp;°C <span class="w">10%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <dl class="scale">
+            <div><dt class="v-great">80+</dt><dd>Great day</dd></div>
+            <div><dt class="v-good">60–79</dt><dd>Good day</dd></div>
+            <div><dt class="v-meh">40–59</dt><dd>Could go either way</dd></div>
+            <div><dt class="v-bad">0–39</dt><dd>Better to stay in</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section class="section section-alt" id="about">
-      <div class="container split">
-        <div class="placeholder-img reveal" role="img" aria-label="About image placeholder">About image</div>
-        <div class="reveal">
-          <p class="eyebrow">Our story</p>
-          <h2>About Business Name</h2>
-          <p>Use real, public information about the business: how it started, what makes it different, who runs it. Don't invent details.</p>
-          <p>A second short paragraph on values, approach or community.</p>
+    <section class="section cta" id="about">
+      <div class="container about">
+        <div>
+          <p class="eyebrow eyebrow-light">About this project</p>
+          <h2>Built by Nokulunga Hlongwa</h2>
+          <p>A small project that shows how I build for the web: plain HTML, CSS and JavaScript with no frameworks, live data, and the edge cases handled.</p>
+          <div class="hero-actions">
+            <a class="btn btn-light" href="https://github.com/NokulungaH/beach-day">View the code</a>
+            <a class="btn btn-ghost-light" href="https://nokulungah.github.io/qa-engineer-portfolio/">My portfolio</a>
+            <a class="btn btn-ghost-light" href="https://www.linkedin.com/in/nokulungahlongwa-5b3423b2">LinkedIn</a>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- GALLERY -->
-    <section class="section" id="gallery">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Recent work</p>
-          <h2>Gallery</h2>
-        </div>
-        <div class="gallery">
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-          <div class="placeholder-img reveal" role="img" aria-label="Gallery image placeholder">Image</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- REVIEWS: real, public reviews only -->
-    <section class="section section-alt" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Kind words</p>
-          <h2>What customers say</h2>
-        </div>
-        <div class="card-grid">
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-          <blockquote class="card quote reveal">
-            <p>[Real customer review goes here, with permission or from a public source]</p>
-            <footer>[Name, source]</footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- VISIT -->
-    <section class="section" id="visit">
-      <div class="container split">
-        <div class="reveal">
-          <p class="eyebrow">Find us</p>
-          <h2>Visit</h2>
-          <address>
-            123 Street Name<br>
-            City, Postcode
-          </address>
-          <table class="hours">
-            <caption class="visually-hidden">Opening hours</caption>
-            <tbody>
-              <tr><th scope="row">Mon–Fri</th><td>9:00 – 17:00</td></tr>
-              <tr><th scope="row">Saturday</th><td>10:00 – 14:00</td></tr>
-              <tr><th scope="row">Sunday</th><td>Closed</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="placeholder-img map reveal" role="img" aria-label="Map placeholder">Map</div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section cta" id="contact">
-      <div class="container cta-inner reveal">
-        <h2>Ready to get started?</h2>
-        <p>Call or email and we'll get back to you within one working day.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="tel:+10000000000">Call 000 000 0000</a>
-          <a class="btn btn-ghost-light" href="mailto:hello@example.com">hello@example.com</a>
-        </div>
+        <ul class="tech-list">
+          <li><strong>Two requests, six beaches.</strong> Weather and wave forecasts for every beach come back in one call each.</li>
+          <li><strong>Copes with a bad signal.</strong> Forecasts are cached for 30 minutes, and the last good copy is shown if the network drops.</li>
+          <li><strong>Hand-built chart.</strong> The hourly chart is plain SVG, with no charting library.</li>
+          <li><strong>Shareable.</strong> The beach, activity and day live in the link, so a shared link opens the same view.</li>
+          <li><strong>Accessible.</strong> Works by keyboard, labelled for screen readers, and respects reduced motion.</li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year"></span> Business Name</p>
-      <p class="muted">Concept site by Your Name</p>
+      <p>&copy; <span id="year"></span> Nokulunga Hlongwa · Durban</p>
+      <p class="muted"><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a> (CC BY 4.0)</p>
     </div>
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
